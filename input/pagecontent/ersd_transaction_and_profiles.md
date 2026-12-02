@@ -200,14 +200,14 @@ The eRSD PlanDefinition uses these structures to introduce a "loop" for the crea
 | `start-workflow` | `initiate-reporting-workflow` | `encounter-start` event | `check-for-immediate-reporting`, after "A" |
 | `check-for-immediate-reporting` | `execute-reporting-workflow` | invoked by `start-workflow` | — |
 | &nbsp;&nbsp;`is-encounter-immediately-reportable` | `check-trigger-codes` | suspected disorder, lab order or diagnostic order matches | `create-eicr` |
-| &nbsp;&nbsp;`continue-check-reportable` | `evaluate-condition` | encounter in progress and within the reporting duration | `check-reportable`, after "B" |
+| &nbsp;&nbsp;`continue-check-reportable` | `evaluate-condition` | encounter in progress and within the reporting duration | `check-reportable`, after "B1" |
 | &nbsp;&nbsp;`terminate-late-encounter` | `terminate-reporting-workflow` | encounter has passed its reporting window | — |
 | &nbsp;&nbsp;`is-late-encounter-completed` | `complete-reporting` | encounter finished after its window had elapsed | — |
 | `check-reportable` | `execute-reporting-workflow` | invoked by the check loop | — |
 | &nbsp;&nbsp;`is-encounter-reportable` | `check-trigger-codes` | encounter data matches the trigger code value sets | `create-eicr` |
 | &nbsp;&nbsp;`check-update-eicr` | `evaluate-condition` | more than "C" since the last eICR was sent | `create-eicr` |
-| &nbsp;&nbsp;`is-encounter-in-progress` | `evaluate-condition` | inpatient encounter still in progress | `check-reportable`, after "B" |
-| &nbsp;&nbsp;`is-amb-encounter-in-progress` | `evaluate-condition` | ambulatory encounter still in progress | `check-reportable`, after "B" |
+| &nbsp;&nbsp;`is-encounter-in-progress` | `evaluate-condition` | inpatient encounter still in progress | `check-reportable`, after "B2" |
+| &nbsp;&nbsp;`is-amb-encounter-in-progress` | `evaluate-condition` | ambulatory encounter still in progress | `check-reportable`, after "B2" |
 | &nbsp;&nbsp;`terminate-encounter` | `terminate-reporting-workflow` | inpatient encounter past its window | — |
 | &nbsp;&nbsp;`terminate-amb-encounter` | `terminate-reporting-workflow` | ambulatory encounter past its window | — |
 | &nbsp;&nbsp;`is-encounter-completed` | `complete-reporting` | encounter finished | — |
@@ -441,7 +441,7 @@ When packaging as a Bundle, the Bundle contains the specification library, the r
 
 ##### CRMI Alignment
 
-The eRSD release is produced using the operations and conventions defined by the [Canonical Resource Management Infrastructure (CRMI)]({{site.data.fhir.ver.hl7fhiruvcrmi}}) implementation guide. Several characteristics of the distributed package follow from that and are described here so they are not mistaken for eRSD-specific behaviour.
+The eRSD release is produced using the operations and conventions defined by the [Content Repository Management Infrastructure (CRMI)]({{site.data.fhir.ver.hl7fhiruvcrmi}}) implementation guide. Several characteristics of the distributed package follow from that and are described here so they are not mistaken for eRSD-specific behaviour.
 
 **The specification library is a CRMI manifest.** In addition to the US Public Health Specification Library profile, the root library conforms to [CRMI Manifest Library]({{site.data.fhir.ver.hl7fhiruvcrmi}}/StructureDefinition-crmi-manifestlibrary.html). A manifest library is the authoritative statement of what constitutes a release: its `relatedArtifact` entries name every artifact in the package, version-pinned, so a consumer can determine exactly which versions were released together without inspecting the bundle. Entries of type `composed-of` identify the direct components of the specification, while entries of type `depends-on` additionally cover the artifacts those components in turn depend upon.
 
