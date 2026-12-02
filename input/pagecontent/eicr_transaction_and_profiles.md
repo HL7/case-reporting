@@ -7,7 +7,7 @@ eICR documents will usually be automatically initiated by matching EHR data agai
 The following figure illustrates automatic initiation by trigger matching:
 
 *Figure 1: eICR Triggering and Transmission Timing*
-<table><tr><td><img src="eICR Triggering and Transmission Guidance.JPG" style="width:100%;" caption="Figure 1: eICR Triggering and Transmission Timing" /></td></tr></table>
+<table><tr><td><img src="ecr-triggering-timing.svg" style="width:100%;" caption="Figure 1: eICR Triggering and Transmission Timing" /></td></tr></table>
 #### Initiation of eICR Documents
 
 There are three ways an eICR may be initiated:
