@@ -72,11 +72,12 @@
   <rect x="342" y="145" width="262" height="150" rx="10" class="check"/>
   <circle cx="368" cy="172" r="14" class="badge"/>
   <text x="368" y="177" text-anchor="middle" class="badgeText">1</text>
-  <text x="390" y="178" class="checkHead">Immediate check</text>
-  <text x="360" y="208" class="body">Suspected disorder</text>
-  <text x="360" y="230" class="crit">trigger code match?</text>
-  <text x="360" y="252" class="body">→ create &amp; send eICR</text>
-  <text x="360" y="280" class="small">Then schedules check 2</text>
+  <text x="390" y="178" class="checkHead">Immediate Check</text>
+  <text x="360" y="202" class="body">Suspected disorder</text>
+  <text x="360" y="222" class="crit">trigger code match?</text>
+  <text x="360" y="241" class="crit"><tspan font-size="13.5">(subject to additional parameters)*</tspan></text>
+  <text x="360" y="263" class="body">→ create &amp; send eICR</text>
+  <text x="360" y="285" class="small">Then schedules (2) Recurring Check</text>
 
   <line x1="604" y1="220" x2="806" y2="220" class="flow" marker-end="url(#arrow)"/>
   <rect x="648" y="204" width="114" height="32" rx="16" class="pill"/>
@@ -84,20 +85,21 @@
   <text x="705" y="258" text-anchor="middle" class="small">first follow-up only,</text>
   <text x="705" y="276" text-anchor="middle" class="small">all encounter classes</text>
 
-  <rect x="810" y="145" width="300" height="150" rx="10" class="check"/>
+  <rect x="810" y="140" width="620" height="160" rx="10" class="check"/>
   <circle cx="836" cy="172" r="14" class="badge"/>
   <text x="836" y="177" text-anchor="middle" class="badgeText">2</text>
-  <text x="858" y="178" class="checkHead">Reportability check</text>
-  <text x="828" y="208" class="body">New <tspan class="crit">trigger code match</tspan>?</text>
-  <text x="844" y="228" class="body">→ create &amp; send eICR</text>
-  <text x="828" y="256" class="body">Last eICR sent ≥ <tspan class="param">C</tspan> (72 h) ago?</text>
-  <text x="844" y="276" class="body">→ send updated eICR</text>
+  <text x="858" y="178" class="checkHead">Recurring Check</text>
+  <text x="828" y="202" class="body">New <tspan class="crit">trigger code match?</tspan></text>
+  <text x="828" y="221" class="crit"><tspan font-size="13.5">(subject to additional parameters)*</tspan></text>
+  <text x="844" y="241" class="body">→ create &amp; send eICR</text>
+  <text x="828" y="264" class="body">Last eICR sent ≥ <tspan class="param">C</tspan> (72 h) ago?</text>
+  <text x="844" y="284" class="body">→ send updated eICR</text>
 
   <line x1="1110" y1="220" x2="1166" y2="220" class="flow" marker-end="url(#arrow)"/>
   <polygon points="1290,152 1410,220 1290,288 1170,220" class="proc"/>
   <text x="1290" y="206" text-anchor="middle" class="procText">Schedule next</text>
-  <text x="1290" y="225" text-anchor="middle" class="procText">check 2 by</text>
-  <text x="1290" y="244" text-anchor="middle" class="procText">encounter class</text>
+  <text x="1290" y="225" text-anchor="middle" class="procText">(2) Recurring Check</text>
+  <text x="1290" y="244" text-anchor="middle" class="procText">by encounter class</text>
 
   <!-- Bus from decision to lanes -->
   <polyline points="1290,288 1290,345 60,345 60,725" class="bus"/>
@@ -116,7 +118,8 @@
     <text x="200" y="514" text-anchor="middle" class="small">observation)</text>
     <circle cx="140" cy="590" r="13" class="badge"/>
     <text x="140" y="595" text-anchor="middle" class="badgeText" font-size="13">2</text>
-    <text x="160" y="595" class="small">= re-run check 2</text>
+    <text x="160" y="588" class="small">= re-run</text>
+    <text x="160" y="604" class="small">(2) Recurring Check</text>
 
     <!-- check track y=425 -->
     <line x1="330" y1="425" x2="440" y2="425" class="elapsed"/>
@@ -140,11 +143,12 @@
     <circle cx="1100" cy="425" r="18" class="badge"/><text x="1100" y="431" text-anchor="middle" class="badgeText">2</text>
     <line x1="1120" y1="425" x2="1306" y2="425" class="flowDash" marker-end="url(#arrow)"/>
     <text x="1213" y="405" text-anchor="middle" class="small">B2 repeats…</text>
-    <rect x="1310" y="397" width="145" height="56" rx="8" class="proc"/>
-    <text x="1382" y="421" text-anchor="middle" class="procText">Stop</text>
-    <text x="1382" y="440" text-anchor="middle" class="small">workflow ends</text>
-    <text x="1382" y="472" text-anchor="middle" class="small">when D elapses, or E</text>
-    <text x="1382" y="488" text-anchor="middle" class="small">is reached in progress</text>
+    <rect x="1310" y="392" width="145" height="70" rx="8" class="proc"/>
+    <text x="1382" y="415" text-anchor="middle" class="procText">Stop</text>
+    <text x="1382" y="433" text-anchor="middle" class="small">workflow ends</text>
+    <text x="1382" y="449" text-anchor="middle" class="small">with final check</text>
+    <text x="1382" y="480" text-anchor="middle" class="small">after D elapses, or after</text>
+    <text x="1382" y="496" text-anchor="middle" class="small">E is reached in progress</text>
 
     <!-- encounter track y=500 -->
     <line x1="330" y1="500" x2="860" y2="500" class="encBar"/>
@@ -152,18 +156,18 @@
     <line x1="860" y1="474" x2="860" y2="412" class="endLine"/>
     <circle cx="330" cy="500" r="22" class="event"/><text x="330" y="505" text-anchor="middle" class="eventSm">Start</text>
     <circle cx="860" cy="500" r="22" class="event"/><text x="860" y="505" text-anchor="middle" class="eventSm">End</text>
-    <text x="892" y="505" class="greenNote">Encounter end — checks continue across it</text>
+    <text x="892" y="505" class="greenNote" style="fill:#002060">(2) Recurring Checks can continue after an encounter ends</text>
 
     <!-- E row y=545 -->
     <path d="M330,537 v8 H860" class="bracket"/>
     <path d="M860,545 H1060 v-8" class="bracketDash"/>
     <rect x="530" y="530" width="130" height="30" rx="15" class="pill"/>
     <text x="595" y="551" text-anchor="middle" class="pillText">E = 14 days</text>
-    <text x="1068" y="550" class="small">← E maximum: if the encounter ends first, E is cut short at End</text>
-    <text x="595" y="576" text-anchor="middle" class="small">max reporting duration from encounter start (includes A + B1)</text>
+    <text x="1068" y="550" class="small">← E maximum: if the encounter ends before, use D instead</text>
+    <text x="595" y="576" text-anchor="middle" class="small">normal reporting duration from encounter start (includes A + B1)</text>
 
     <!-- D row y=600 -->
-    <path d="M860,592 v8 H1300 v-8" class="bracket"/>
+    <path d="M860,592 v8 H1270 v-8" class="bracket"/>
     <rect x="1020" y="585" width="120" height="30" rx="15" class="pill"/>
     <text x="1080" y="606" text-anchor="middle" class="pillText">D = 72 h</text>
     <text x="1080" y="630" text-anchor="middle" class="small">post-encounter grace period, from encounter end</text>
@@ -180,7 +184,8 @@
     <text x="200" y="798" text-anchor="middle" class="small">(ambulatory, virtual, home)</text>
     <circle cx="140" cy="890" r="13" class="badge"/>
     <text x="140" y="895" text-anchor="middle" class="badgeText" font-size="13">2</text>
-    <text x="160" y="895" class="small">= re-run check 2</text>
+    <text x="160" y="888" class="small">= re-run</text>
+    <text x="160" y="904" class="small">(2) Recurring Check</text>
 
     <!-- check track y=725 -->
     <line x1="330" y1="725" x2="440" y2="725" class="elapsed"/>
@@ -193,11 +198,12 @@
     <circle cx="1100" cy="725" r="18" class="badge"/><text x="1100" y="731" text-anchor="middle" class="badgeText">2</text>
     <line x1="1120" y1="725" x2="1306" y2="725" class="flowDash" marker-end="url(#arrow)"/>
     <text x="1213" y="705" text-anchor="middle" class="small">next B2 falls after D</text>
-    <rect x="1310" y="697" width="145" height="56" rx="8" class="proc"/>
-    <text x="1382" y="721" text-anchor="middle" class="procText">Stop</text>
-    <text x="1382" y="740" text-anchor="middle" class="small">workflow ends</text>
-    <text x="1382" y="772" text-anchor="middle" class="small">when D elapses, or E</text>
-    <text x="1382" y="788" text-anchor="middle" class="small">is reached in progress</text>
+    <rect x="1310" y="692" width="145" height="70" rx="8" class="proc"/>
+    <text x="1382" y="715" text-anchor="middle" class="procText">Stop</text>
+    <text x="1382" y="733" text-anchor="middle" class="small">workflow ends</text>
+    <text x="1382" y="749" text-anchor="middle" class="small">with final check</text>
+    <text x="1382" y="780" text-anchor="middle" class="small">after D elapses, or after</text>
+    <text x="1382" y="796" text-anchor="middle" class="small">E is reached in progress</text>
 
     <!-- encounter track y=800 -->
     <line x1="330" y1="800" x2="640" y2="800" class="encBar"/>
@@ -205,18 +211,18 @@
     <line x1="640" y1="774" x2="640" y2="712" class="endLine"/>
     <circle cx="330" cy="800" r="22" class="event"/><text x="330" y="805" text-anchor="middle" class="eventSm">Start</text>
     <circle cx="640" cy="800" r="22" class="event"/><text x="640" y="805" text-anchor="middle" class="eventSm">End</text>
-    <text x="672" y="805" class="greenNote">Encounter end — the single B2 wait spans it</text>
+    <text x="672" y="805" class="greenNote" style="fill:#002060">(2) Recurring Checks can continue after an encounter ends</text>
 
     <!-- E row y=845 -->
     <path d="M330,837 v8 H640" class="bracket"/>
     <path d="M640,845 H740 v-8" class="bracketDash"/>
     <rect x="425" y="830" width="120" height="30" rx="15" class="pill"/>
     <text x="485" y="851" text-anchor="middle" class="pillText">E = 1 day</text>
-    <text x="748" y="850" class="small">← E maximum: if the encounter ends first, E is cut short at End</text>
-    <text x="485" y="876" text-anchor="middle" class="small">max reporting duration from start (includes A + B1)</text>
+    <text x="748" y="850" class="small">← E maximum: if the encounter ends before, use D instead</text>
+    <text x="485" y="876" text-anchor="middle" class="small">normal reporting duration from start (includes A + B1)</text>
 
     <!-- D row y=900 -->
-    <path d="M640,892 v8 H1300 v-8" class="bracket"/>
+    <path d="M640,892 v8 H1270 v-8" class="bracket"/>
     <rect x="910" y="885" width="120" height="30" rx="15" class="pill"/>
     <text x="970" y="906" text-anchor="middle" class="pillText">D = 72 h</text>
     <text x="970" y="930" text-anchor="middle" class="small">post-encounter grace period, from encounter end</text>
@@ -231,22 +237,22 @@
     <text x="90" y="20" class="th">Controls</text>
     <text x="562" y="20" class="th">Inpatient</text>
     <text x="712" y="20" class="th">Ambulatory</text>
-    <text x="862" y="20" class="th">Defined in (PlanDefinition action / RuleFilters parameter)</text>
+    <text x="862" y="20" class="th">Defined in (PlanDefinition action/CQL Library parameter)</text>
 
     <rect x="0" y="30" width="1380" height="26" fill="#F7F2FB"/>
     <text x="14" y="48" class="pillText" font-size="15">A</text>
-    <text x="90" y="48" class="td">Delay from encounter start to the immediate check (1)</text>
+    <text x="90" y="48" class="td">Delay from encounter start to the Immediate Check (1)</text>
     <text x="562" y="48" class="td">1 h</text><text x="712" y="48" class="td">1 h</text>
     <text x="862" y="48" class="tdMono">start-workflow</text>
 
     <text x="14" y="74" class="pillText" font-size="15">B1</text>
-    <text x="90" y="74" class="td">Delay from immediate check (1) to the first reportability check (2)</text>
+    <text x="90" y="74" class="td">Delay from Immediate Check (1) to the first (2) Recurring Check</text>
     <text x="562" y="74" class="td">≤ 6 h</text><text x="712" y="74" class="td">≤ 6 h</text>
     <text x="862" y="74" class="tdMono">continue-check-reportable</text>
 
     <rect x="0" y="82" width="1380" height="26" fill="#F7F2FB"/>
     <text x="14" y="100" class="pillText" font-size="15">B2</text>
-    <text x="90" y="100" class="td">Delay between each subsequent reportability check (2)</text>
+    <text x="90" y="100" class="td">Delay between each subsequent (2) Recurring Check</text>
     <text x="562" y="100" class="td ip" font-weight="700">≤ 6 h</text><text x="712" y="100" class="td amb" font-weight="700">≤ 72 h</text>
     <text x="862" y="100" class="tdMono">is-encounter-in-progress / is-amb-encounter-in-progress</text>
 
@@ -262,12 +268,12 @@
     <text x="862" y="152" class="tdMono">normal- / ambulatoryPostEncounterGracePeriod</text>
 
     <text x="14" y="178" class="pillText" font-size="15">E</text>
-    <text x="90" y="178" class="td">Maximum reporting duration from encounter start</text>
+    <text x="90" y="178" class="td">Normal reporting duration from encounter start</text>
     <text x="562" y="178" class="td ip" font-weight="700">14 days</text><text x="712" y="178" class="td amb" font-weight="700">1 day</text>
     <text x="862" y="178" class="tdMono">normal- / ambulatoryReportingDuration</text>
 
     <line x1="0" y1="186" x2="1380" y2="186" stroke="#7030A0" stroke-width="1.5"/>
-    <text x="0" y="208" class="small">Bold values differ by encounter class and use that lane’s colour. Values shown are eRSD defaults; the eRSD sets the actual values. Not to scale.</text>
+    <text x="0" y="208" class="small">Bold values differ by encounter class and use that lane’s colour. Parameter values may be updated through new releases; consult the current eRSD for actual values. Not to scale.</text>
   </g>
 
   <!-- ============ LEGEND ============ -->

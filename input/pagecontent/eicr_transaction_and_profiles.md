@@ -8,6 +8,8 @@ The following figure illustrates automatic initiation by trigger matching:
 
 *Figure 1: eICR Triggering and Transmission Timing*
 <table><tr><td><img src="ecr-triggering-timing.svg" style="width:100%;" caption="Figure 1: eICR Triggering and Transmission Timing" /></td></tr></table>
+*The timing parameters labeled "A" through "E" in the diagram above are defined in the [Parameters section of the eRSD Transactions and Profiles page](ersd_transaction_and_profiles.html#parameters). Additional considerations for matching trigger codes are described in the [Additional Parameters](ersd_transaction_and_profiles.html#additional-parameters) section.
+
 #### Initiation of eICR Documents
 
 There are three ways an eICR may be initiated:

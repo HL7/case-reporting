@@ -59,14 +59,14 @@ Subsequent sections describe each of these specification components in more deta
 
 #### eRSD Representation Approach
 
-The following diagram illustrates the general process for electronic Case Reporting as triggered from a patient encounter, highlighting each of the components involved in describing the process:
+The following diagram illustrates the general process for electronic Case Reporting as triggered from a patient encounter, highlighting each of the PlanDefinition components involved in describing the process:
 
 <figure>
   <img style="max-width:100%" src="ecr-triggering-timing.svg" alt="The components involved in describing the electronic case reporting process, from encounter events through triggering criteria to report transmission."/>
   <figcaption>Figure 2: Components of the eCR triggering and transmission process</figcaption>
 </figure>
 <br>
-The timing parameters labeled "A" through "E" in the diagram above are defined in the [Parameters](#parameters) section below.
+*The timing parameters labeled "A" through "E" in the diagram above are defined in the [Parameters](#parameters) section below. Additional considerations for matching trigger codes are described in the [Additional Parameters](#additional-parameters) section.
 
 The components involved in representing the reporting process are:
 
@@ -266,13 +266,13 @@ Full triggering timing can be described using the parameters below. These are th
 
 * Example - 72 hours after a previous eICR was sent, there have been no new trigger code matches, but a new eICR is created and transmitted because there had been a match in the encounter previously and there is a need for public health to receive updated data about the patient.
 
-**Parameter D** – The duration, measured from the end of the encounter, for which trigger code checks and eICR updates should continue after the encounter ends.
+**Parameter D** – The duration, measured from the end of the encounter, for which reportabiilty checks and eICR updates should continue to be scheduled after the encounter ends.
 
-* Example - For 72 hours after the encounter ends, trigger code checks and / or updated eICR transmissions should still occur.
+* Example - For 72 hours after the encounter ends, reportability checks and / or updated eICR transmissions should still be scheduled.
 
-**Parameter E** – The normal reporting duration for an encounter, which is determined by encounter type. Two durations are defined: the normal reporting duration (`normalReportingDuration`), which applies to inpatient, emergency, and observation encounters; and the ambulatory reporting duration (`ambulatoryReportingDuration`), which applies to ambulatory, virtual, and home health encounters. Parameter E is measured from the start of the encounter, so the time covered by Parameters A and B1 counts toward it. While an encounter is in progress and within its applicable normal reporting duration, reportability will continue to be checked. If the encounter ends first, the Parameter D period begins at the end of the encounter. If the encounter is still in progress when its applicable normal reporting duration expires, the reporting workflow is terminated. After the workflow ends, reportability will only be checked and reported in response to an 'encounter-modified' trigger.
+**Parameter E** – The normal reporting duration for an encounter, which is determined by encounter type. Two durations are defined: the normal reporting duration (`normalReportingDuration`), which applies to inpatient, emergency, and observation encounters; and the ambulatory reporting duration (`ambulatoryReportingDuration`), which applies to ambulatory, virtual, and home health encounters. Parameter E is measured from the start of the encounter, so the time covered by Parameters A and B1 counts toward it. While an encounter is in progress and within its applicable normal reporting duration, reportabiilty checks and eICR updates will continue to be scheduled. If the encounter ends first, the Parameter D period begins at the end of the encounter. If the encounter is still in progress when its applicable normal reporting duration expires, the reporting workflow is terminated with the next scheduled check. After the workflow ends, reportability will only be checked and reported in response to an 'encounter-modified' trigger.
 
-* Example - For an inpatient encounter, use a normal reporting duration of 2 weeks. While the encounter is in progress and within those 2 weeks, continue to check for suspected reportability. If the encounter ends before the 2 weeks expire, the 72-hour encounter grace period (D) begins when the encounter ends. If the encounter is still in progress after 2 weeks, reporting for the encounter stops at that point. After that, check for reportability and report only in response to an 'encounter-modified' trigger. For an ambulatory encounter, the same approach applies, using an ambulatory reporting duration of 1 day.
+* Example - For an inpatient encounter, use a normal reporting duration of 2 weeks. While the encounter is in progress and within those 2 weeks, continue to scheduled checks for suspected reportability. If the encounter ends before the 2 weeks expire, the 72-hour encounter grace period (D) begins when the encounter ends. If the encounter is still in progress after 2 weeks, reporting for the encounter stops at the last scheduled check. After that, check for reportability and report only in response to an 'encounter-modified' trigger. For an ambulatory encounter, the same approach applies, using an ambulatory reporting duration of 1 day.
 
 ###### Additional parameters
 
